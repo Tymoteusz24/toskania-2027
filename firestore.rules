@@ -11,7 +11,7 @@ service cloud.firestore {
               : (request.resource.data.reason is string
                  && request.resource.data.reason.size() >= 3
                  && request.resource.data.reason.size() <= 200))
-        && request.resource.data.house in ['chiara', 'rosavita', 'pomaia', 'dante', 'castiglione', 'trevinano', 'vinci', 'vicchio', 'm-senigallia', 'm-adele', 'm-tartan', 'm-brettino', 'm-binnella', 'm-rose', 'm-appignano', 'm-sangiusto']
+        && request.resource.data.house in ['chiara', 'rosavita', 'pomaia', 'dante', 'castiglione', 'trevinano', 'vinci', 'vicchio', 'fontanino', 'm-senigallia', 'm-adele', 'm-tartan', 'm-brettino', 'm-binnella', 'm-rose', 'm-appignano', 'm-sangiusto']
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
         && request.resource.data.name.size() <= 30
