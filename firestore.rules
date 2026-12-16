@@ -3,8 +3,14 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /votes/{voteId} {
       allow read: if true;
-      allow create: if request.resource.data.keys().hasOnly(['house', 'name', 'ts'])
-        && request.resource.data.keys().hasAll(['house', 'name', 'ts'])
+      allow create: if request.resource.data.keys().hasOnly(['house', 'name', 'ts', 'kind', 'reason'])
+        && request.resource.data.keys().hasAll(['house', 'name', 'ts', 'kind'])
+        && request.resource.data.kind in ['up', 'down']
+        && (request.resource.data.kind == 'up'
+              ? !('reason' in request.resource.data)
+              : (request.resource.data.reason is string
+                 && request.resource.data.reason.size() >= 3
+                 && request.resource.data.reason.size() <= 200))
         && request.resource.data.house in ['chiara', 'rosavita', 'pomaia', 'dante', 'castiglione', 'trevinano', 'vinci', 'vicchio']
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1
